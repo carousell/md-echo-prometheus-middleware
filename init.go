@@ -55,7 +55,7 @@ func (p *Prometheus) registerMetrics(subsystem string) {
 
 }
 
-// Use adds the middleware to a echo enechoe.
+// Use adds the middleware to an echo engine.
 func (p *Prometheus) Use(e *echo.Echo) {
 	e.Use(p.middlewareFunc())
 	e.GET(p.MetricsPath, prometheusHandler())
